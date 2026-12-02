@@ -2,12 +2,9 @@
 
 A modern, responsive, and robust Android application for browsing, searching, and viewing movie details, trailers, and reviews using **The Movie Database (TMDB) API**. Built strictly adhering to Modern Android Development (MAD) practices and Clean Architecture.
 
-***
-
-## 🎥 Project Demo
 https://github.com/user-attachments/assets/4fa32498-394f-4aec-800b-df2a055dfd9c
 
-***
+
 
 ## 🛠 Tech Stack
 
@@ -46,7 +43,7 @@ https://github.com/user-attachments/assets/4fa32498-394f-4aec-800b-df2a055dfd9c
 * **Gradle Kotlin DSL**: Modern build configuration with Gradle Version Catalog (`gradle/libs.versions.toml`).
 * **KSP (Kotlin Symbol Processing)**: Fast code generation for Hilt and Room (`2.3.14`).
 
-***
+
 
 ## 📁 Project Structure
 
@@ -67,7 +64,7 @@ com.example.movietest/
 └── utils/              # Common utilities (DateUtils for 'dd MMMM yyyy' formatting)
 ```
 
-***
+
 
 ## ✨ Features
 
@@ -85,4 +82,4 @@ com.example.movietest/
    * **Trailers & Videos**: In-app native YouTube player powered by Android YouTube Player library.
    * **Reviews**: Paginated user reviews list.
 
-***
+
