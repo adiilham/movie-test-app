@@ -79,9 +79,9 @@ com.example.movietest/
    * Real-time search query filtering with debounce (500ms).
    * Empty state handling when no movies match the query.
 3. **Movie Details Screen**:
-   * High-resolution movie poster, title, formatted release date (`dd MMMM yyyy`), and vote average rating (`7.8`).
+   * High-resolution movie poster, title, release date, and rating.
    * Overview & description.
-   * **Trailers & Videos**: In-app native YouTube player powered by Android YouTube Player library.
+   * **Trailers & Videos**: In-app native YouTube player.
    * **Reviews**: Paginated user reviews list.
 
 
