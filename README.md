@@ -5,11 +5,7 @@ A modern, responsive, and robust Android application for browsing, searching, an
 ---
 
 ## 🎥 Project Demo
-
-https://github.com/user-attachments/assets/demo.mp4
-
-<video src="demo.mp4" controls="controls" width="100%" style="max-height:600px;"></video>
-
+https://github.com/user-attachments/assets/4fa32498-394f-4aec-800b-df2a055dfd9c
 
 ---
 
