@@ -2,6 +2,8 @@
 
 A modern, responsive, and robust Android application for browsing, searching, and viewing movie details, trailers, and reviews using **The Movie Database (TMDB) API**. Built strictly adhering to Modern Android Development (MAD) practices and Clean Architecture.
 
+📱 **Download APK**: [demo.apk](demo.apk)
+
 https://github.com/user-attachments/assets/4fa32498-394f-4aec-800b-df2a055dfd9c
 
 
