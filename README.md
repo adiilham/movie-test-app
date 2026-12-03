@@ -64,9 +64,10 @@ com.example.movietest/
 │   └── usecase/        # Business Use Cases
 ├── presentation/
 │   ├── details/        # MovieDetailScreen, MovieDetailViewModel, embedded YouTube player
+│   ├── genres/         # GenresScreen & GenresViewModel
 │   ├── home/           # HomeScreen & HomeViewModel
 │   └── movies/         # MovieListScreen & MovieListViewModel with search & category filters
-└── utils/              # Common utilities (DateUtils for 'dd MMMM yyyy' formatting)
+└── utils/              # Common utilities
 ```
 
 
