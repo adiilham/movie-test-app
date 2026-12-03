@@ -48,9 +48,7 @@ class MainActivity : ComponentActivity() {
                             onGenreClick = { genreId ->
                                 navController.navigate("movieList/genre/$genreId")
                             },
-                            onNavigateBack = {
-                                navController.popBackStack()
-                            }
+                            onNavigateBack = { navController.popBackStackSafely() }
                         )
                     }
 
@@ -62,9 +60,7 @@ class MainActivity : ComponentActivity() {
                         )
                     ) {
                         MovieListScreen(
-                            onNavigateBack = {
-                                navController.popBackStack()
-                            },
+                            onNavigateBack = { navController.popBackStackSafely() },
                             onMovieClick = { movieId ->
                                 navController.navigate("movieDetail/$movieId")
                             }
@@ -80,13 +76,15 @@ class MainActivity : ComponentActivity() {
                         )
                     ) {
                         MovieDetailScreen(
-                            onNavigateBack = {
-                                navController.popBackStack()
-                            }
+                            onNavigateBack = { navController.popBackStackSafely() }
                         )
                     }
                 }
             }
         }
     }
+}
+
+fun androidx.navigation.NavController.popBackStackSafely(): Boolean {
+    return previousBackStackEntry != null && popBackStack()
 }
