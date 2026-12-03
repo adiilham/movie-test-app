@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -47,6 +48,9 @@ class MovieDetailViewModel @Inject constructor(
     private val _videosUiState = MutableStateFlow<MovieVideosUiState>(MovieVideosUiState.Loading)
     val videosUiState: StateFlow<MovieVideosUiState> = _videosUiState.asStateFlow()
 
+    private val _isRefreshing = MutableStateFlow(false)
+    val isRefreshing: StateFlow<Boolean> = _isRefreshing.asStateFlow()
+
     val reviews: Flow<PagingData<Review>> = getMovieReviewsUseCase(movieId)
         .cachedIn(viewModelScope)
 
@@ -55,35 +59,57 @@ class MovieDetailViewModel @Inject constructor(
         fetchMovieVideos()
     }
 
+    fun refresh() {
+        viewModelScope.launch {
+            _isRefreshing.value = true
+            val job1 = launch { fetchMovieDetails(isRefresh = true) }
+            val job2 = launch { fetchMovieVideos(isRefresh = true) }
+            joinAll(job1, job2)
+            _isRefreshing.value = false
+        }
+    }
+
     private fun fetchMovieDetails() {
         viewModelScope.launch {
+            fetchMovieDetails(isRefresh = false)
+        }
+    }
+
+    private suspend fun fetchMovieDetails(isRefresh: Boolean) {
+        if (!isRefresh) {
             _detailUiState.value = MovieDetailUiState.Loading
-            getMovieDetailsUseCase(movieId).collect { result ->
-                result.fold(
-                    onSuccess = { movie ->
-                        _detailUiState.value = MovieDetailUiState.Success(movie)
-                    },
-                    onFailure = { exception ->
-                        _detailUiState.value = MovieDetailUiState.Error(exception.message ?: "Failed to load movie details")
-                    }
-                )
-            }
+        }
+        getMovieDetailsUseCase(movieId).collect { result ->
+            result.fold(
+                onSuccess = { movie ->
+                    _detailUiState.value = MovieDetailUiState.Success(movie)
+                },
+                onFailure = { exception ->
+                    _detailUiState.value = MovieDetailUiState.Error(exception.message ?: "Failed to load movie details")
+                }
+            )
         }
     }
 
     private fun fetchMovieVideos() {
         viewModelScope.launch {
+            fetchMovieVideos(isRefresh = false)
+        }
+    }
+
+    private suspend fun fetchMovieVideos(isRefresh: Boolean) {
+        if (!isRefresh) {
             _videosUiState.value = MovieVideosUiState.Loading
-            getMovieVideosUseCase(movieId).collect { result ->
-                result.fold(
-                    onSuccess = { videos ->
-                        _videosUiState.value = MovieVideosUiState.Success(videos)
-                    },
-                    onFailure = { exception ->
-                        _videosUiState.value = MovieVideosUiState.Error(exception.message ?: "Failed to load videos")
-                    }
-                )
-            }
+        }
+        getMovieVideosUseCase(movieId).collect { result ->
+            result.fold(
+                onSuccess = { videos ->
+                    _videosUiState.value = MovieVideosUiState.Success(videos)
+                },
+                onFailure = { exception ->
+                    _videosUiState.value = MovieVideosUiState.Error(exception.message ?: "Failed to load videos")
+                }
+            )
         }
     }
 }
