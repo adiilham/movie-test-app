@@ -4,7 +4,10 @@ A modern, responsive, and robust Android application for browsing, searching, an
 
 📱 **Download APK**: [demo.apk](demo.apk)
 
-https://github.com/user-attachments/assets/4fa32498-394f-4aec-800b-df2a055dfd9c
+
+https://github.com/user-attachments/assets/a5a9ed32-f73e-47c9-97f2-d1eba3c392f4
+
+
 
 
 
